@@ -1,64 +1,64 @@
-# 03 — Backup and Recovery
+# 03 — Резервное копирование и восстановление
 
-> **Status:** Planned
+> **Статус:** планируется
 
-## Objective
+## Цель
 
-Design a simple backup strategy, automate it, monitor its outcome, and — most importantly — prove that data can be restored. A backup job without a tested restore procedure is not sufficient.
+Спроектировать простую стратегию резервного копирования, автоматизировать её, контролировать результат и — самое главное — доказать, что данные действительно можно восстановить. Одного задания на запуск backup недостаточно: без проверенной процедуры восстановления резервное копирование нельзя считать надёжным.
 
-## Planned environment
+## Планируемое окружение
 
-- Data hosted on `srv-01`.
-- A separate virtual disk or backup VM as the backup destination.
-- PostgreSQL backup exercise after the database service is introduced.
-- No production or personal data in the lab.
+- Данные размещаются на `srv-01`.
+- Для резервных копий используется отдельный виртуальный диск или виртуальная машина.
+- После установки СУБД будет выполнено упражнение по резервированию PostgreSQL.
+- В лаборатории не используются реальные пользовательские или производственные данные.
 
-## Scope
+## План работ
 
-### 1. Storage preparation
-- Inspect disks, filesystems, mount points, and available capacity.
-- Create a dedicated backup destination.
-- Configure persistent mounting and appropriate permissions.
-- Document capacity and retention assumptions.
+### 1. Подготовка хранилища
+- Изучить диски, файловые системы, точки монтирования и свободное место.
+- Подготовить отдельное хранилище для резервных копий.
+- Настроить постоянное монтирование и необходимые права доступа.
+- Задокументировать ёмкость хранилища и допущения по срокам хранения копий.
 
-### 2. File backups
-- Compare archive-based backups and file synchronization.
-- Implement a scripted backup using suitable tools such as `tar` and `rsync`.
-- Preserve required metadata and permissions.
-- Generate checksums and verify backup artifacts.
-- Implement a simple retention policy.
+### 2. Резервное копирование файлов
+- Сравнить резервные копии на основе архивов и синхронизацию файлов.
+- Написать сценарий резервного копирования с помощью подходящих инструментов, например `tar` и `rsync`.
+- Сохранять необходимые метаданные и права доступа.
+- Создавать контрольные суммы и проверять полученные архивы.
+- Реализовать простую политику хранения копий.
 
-### 3. Scheduling and reporting
-- Schedule backups using a systemd timer.
-- Log job start, result, duration, and errors.
-- Return a non-zero exit status on failure.
-- Make failures visible for later monitoring integration.
+### 3. Планирование и отчётность
+- Запланировать резервное копирование с помощью systemd timer.
+- Записывать время запуска, результат, длительность и ошибки задания.
+- Возвращать ненулевой код завершения при неудаче.
+- Сделать ошибки резервного копирования доступными для последующей интеграции с мониторингом.
 
-### 4. PostgreSQL backups
-- Create logical backups with `pg_dump`.
-- Restore into a separate test database with `pg_restore` or the matching PostgreSQL tools.
-- Verify database objects and sample records after restoration.
-- Document version and compatibility assumptions.
+### 4. Резервирование PostgreSQL
+- Создавать логические копии с помощью `pg_dump`.
+- Восстанавливать их в отдельную тестовую базу с помощью `pg_restore` или соответствующих инструментов PostgreSQL.
+- После восстановления проверять объекты базы и тестовые записи.
+- Документировать предположения о версиях и совместимости.
 
-### 5. Recovery drills
-- Restore a deleted test file.
-- Restore a directory while preserving expected metadata.
-- Restore a PostgreSQL database to a clean test target.
-- Record recovery steps, validation, and any data-loss window.
+### 5. Учения по восстановлению
+- Восстановить удалённый тестовый файл.
+- Восстановить каталог с сохранением ожидаемых метаданных.
+- Восстановить PostgreSQL в отдельную чистую тестовую среду.
+- Записать последовательность восстановления, результаты проверки и возможный объём потери данных.
 
-## Evidence and deliverables
+## Результаты и материалы
 
-- Backup and retention design.
-- Scripts and systemd timer/service units.
-- Sanitized execution logs.
-- Checksums or integrity checks.
-- A recovery report for each restore drill.
-- Measured backup and restore duration for the lab dataset.
+- Описание стратегии резервного копирования и сроков хранения.
+- Скрипты, systemd timer и service units.
+- Обезличенные журналы выполнения.
+- Контрольные суммы или результаты проверки целостности.
+- Отчёты по каждому тесту восстановления.
+- Измеренное время создания и восстановления копий для лабораторного набора данных.
 
-## Acceptance criteria
+## Критерии приёмки
 
-- Backups run unattended on schedule.
-- Failed runs are detectable and leave useful logs.
-- Retention removes only intended old backups.
-- At least one file-level and one database-level restore are successful.
-- Restore procedures are reproducible from the documentation.
+- Резервное копирование выполняется автоматически по расписанию.
+- Ошибки выполнения можно обнаружить, а журналы содержат полезную информацию.
+- Политика хранения удаляет только предусмотренные старые копии.
+- Успешно выполнено как минимум одно восстановление файлов и одно восстановление базы данных.
+- Процедуры восстановления можно повторить по документации.
