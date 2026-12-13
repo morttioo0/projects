@@ -1,47 +1,47 @@
-# Architecture
+# Архитектура
 
-> **Status:** Initial target design. Update this document whenever the deployed lab differs from the plan.
+> **Статус:** исходный целевой проект. Обновляй этот документ, если реальная лаборатория отличается от плана.
 
-## Design principles
+## Принципы проектирования
 
-- Keep the lab virtualized and isolated from production networks.
-- Start with one server VM and add components only when a project requires them.
-- Use the Arch workstation as the administration/control node.
-- Prefer reproducible configuration and documented changes.
-- Keep secrets, private keys, VM disks, and backup data outside Git.
-- Record exact addresses, VM resources, software versions, and exposed ports after deployment.
+- Держать лабораторию виртуализированной и изолированной от производственных сетей.
+- Начинать с одной серверной ВМ и добавлять компоненты только тогда, когда они понадобятся проекту.
+- Использовать рабочую станцию с Arch Linux как узел администрирования и управления.
+- Предпочитать воспроизводимую конфигурацию и документирование изменений.
+- Хранить секреты, закрытые ключи, диски виртуальных машин и резервные копии вне Git.
+- После развёртывания фиксировать точные адреса, ресурсы ВМ, версии программного обеспечения и открытые порты.
 
-## Target logical topology
+## Целевая логическая схема
 
 ```mermaid
 flowchart TB
-    W["Admin workstation\nArch Linux"]
-    L["libvirt lab network"]
+    W["Рабочая станция администратора\nArch Linux"]
+    L["Лабораторная сеть libvirt"]
     S["srv-01\nDebian Stable"]
     M["mon-01\nDebian Stable"]
-    B["backup target"]
+    B["Хранилище резервных копий"]
 
     W -->|"SSH / Ansible"| L
     L --> S
     L --> M
-    S -->|"metrics / checks"| M
-    S -->|"scheduled backup"| B
+    S -->|"Метрики и проверки"| M
+    S -->|"Плановое резервирование"| B
 ```
 
-## Deployment stages
+## Этапы развёртывания
 
-1. **Stage 1:** one Debian VM, console access, SSH, users, systemd, logs, storage, and host firewall.
-2. **Stage 2:** second VM and internal lab networking, DNS, and Nginx.
-3. **Stage 3:** backup destination and restore drills.
-4. **Stage 4:** monitoring server and alerting.
-5. **Stage 5:** Ansible automation across the managed VMs.
+1. **Этап 1:** одна Debian-ВМ, доступ через консоль, SSH, пользователи, systemd, журналы, хранилище и firewall хоста.
+2. **Этап 2:** вторая ВМ, внутренняя лабораторная сеть, DNS и Nginx.
+3. **Этап 3:** хранилище резервных копий и упражнения по восстановлению.
+4. **Этап 4:** сервер мониторинга и оповещения.
+5. **Этап 5:** автоматизация настройки всех управляемых ВМ с помощью Ansible.
 
-## Live inventory
+## Фактический состав лаборатории
 
-Populate this table only after creating and testing the VMs.
+Заполняй эту таблицу только после создания и проверки виртуальных машин.
 
-| Host | Role | OS release | Address | CPU / RAM / Disk | Status |
+| Хост | Назначение | Версия ОС | Адрес | CPU / RAM / Диск | Статус |
 |---|---|---|---|---|---|
-| srv-01 | Primary server | TBD | TBD | TBD | Planned |
-| mon-01 | Monitoring | TBD | TBD | TBD | Planned |
-| backup-01 | Backup target (optional VM) | TBD | TBD | TBD | Planned |
+| srv-01 | Основной сервер | TBD | TBD | TBD | Планируется |
+| mon-01 | Мониторинг | TBD | TBD | TBD | Планируется |
+| backup-01 | Хранилище резервных копий (опциональная ВМ) | TBD | TBD | TBD | Планируется |
