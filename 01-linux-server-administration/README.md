@@ -1,93 +1,93 @@
-# 01 — Linux Server Administration
+# 01 — Администрирование Linux-сервера
 
-> **Status:** Planned
+> **Статус:** планируется
 
-## Objective
+## Цель
 
-Deploy a clean Debian Stable virtual machine and demonstrate the routine tasks expected from a junior Linux system administrator: account management, secure remote access, service management, log inspection, storage administration, host firewall configuration, and basic troubleshooting.
+Развернуть виртуальную машину с чистой установкой Debian Stable и продемонстрировать типовые задачи младшего системного администратора Linux: управление учётными записями, безопасный удалённый доступ, обслуживание служб, анализ журналов, управление хранилищем, настройка межсетевого экрана и базовая диагностика.
 
-## Planned environment
+## Планируемое окружение
 
-- One Debian Stable server VM (`srv-01`).
-- KVM / libvirt on the Arch Linux workstation.
-- A libvirt NAT network for initial package access.
-- SSH from the administration workstation.
+- Одна виртуальная машина Debian Stable (`srv-01`).
+- KVM / libvirt на рабочей станции с Arch Linux.
+- Сеть NAT от libvirt для первоначального доступа к пакетным репозиториям.
+- SSH-подключение с рабочей станции администратора.
 
-Exact VM resources, release details, addresses, and package versions will be recorded after the VM is created.
+Точные ресурсы виртуальной машины, версия ОС, адреса и список пакетов будут записаны после её создания.
 
-## Scope
+## План работ
 
-### 1. Installation and system inventory
-- Install Debian Server without a desktop environment.
-- Record OS release, kernel, CPU, memory, disks, filesystems, and network interfaces.
-- Capture a baseline using tools such as `uname`, `hostnamectl`, `lscpu`, `free`, `lsblk`, `findmnt`, and `ip`.
+### 1. Установка и инвентаризация системы
+- Установить Debian Server без графического окружения.
+- Зафиксировать версию ОС, ядро, CPU, оперативную память, диски, файловые системы и сетевые интерфейсы.
+- Снять исходные характеристики с помощью `uname`, `hostnamectl`, `lscpu`, `free`, `lsblk`, `findmnt` и `ip`.
 
-### 2. Users and permissions
-- Create an administrative user and a regular user.
-- Configure groups and sudo access.
-- Practise ownership, mode bits, umask, and ACLs.
-- Verify access boundaries with positive and negative tests.
+### 2. Пользователи и права доступа
+- Создать административную и обычную учётные записи.
+- Настроить группы и доступ к sudo.
+- Практически изучить владельцев файлов, биты прав, umask и ACL.
+- Проверить разрешённые и запрещённые действия.
 
-### 3. SSH and access security
-- Configure SSH key authentication.
-- Restrict direct remote root access.
-- Validate the effective SSH configuration before restarting the service.
-- Keep a working VM console session available during SSH changes.
+### 3. SSH и безопасность доступа
+- Настроить аутентификацию SSH по ключам.
+- Запретить прямой удалённый вход root.
+- Перед перезапуском службы проверить эффективную конфигурацию SSH.
+- Во время изменения настроек SSH сохранять доступ к консоли виртуальной машины.
 
-### 4. Packages, processes, and services
-- Install and update packages with APT.
-- Inspect and control processes.
-- Manage systemd units and service dependencies.
-- Inspect boot and service logs with `journalctl`.
+### 4. Пакеты, процессы и службы
+- Устанавливать и обновлять пакеты с помощью APT.
+- Просматривать процессы и управлять ими.
+- Управлять systemd-службами и зависимостями между ними.
+- Анализировать загрузку системы и журналы служб через `journalctl`.
 
-### 5. Logs and scheduled tasks
-- Inspect system and authentication logs.
-- Understand log rotation.
-- Create a scheduled task with cron or a systemd timer.
-- Verify its execution and failure behavior.
+### 5. Журналы и планировщики задач
+- Изучить системные журналы и журналы аутентификации.
+- Разобраться в ротации логов.
+- Создать периодическую задачу через cron или systemd timer.
+- Проверить её выполнение и поведение при ошибках.
 
-### 6. Storage
-- Inspect block devices, partitions, filesystems, UUIDs, and mount points.
-- Add a second virtual disk.
-- Create a filesystem and configure a persistent mount using UUID.
-- Introduce LVM in a separate exercise if the VM layout permits.
+### 6. Хранилища
+- Изучить блочные устройства, разделы, файловые системы, UUID и точки монтирования.
+- Добавить второй виртуальный диск.
+- Создать файловую систему и настроить постоянное монтирование.
+- Отдельным упражнением изучить LVM, если конфигурация виртуальной машины это позволяет.
 
-### 7. Host firewall
-- Configure a minimal inbound policy with nftables.
-- Allow only the services required by the lab.
-- Verify allowed and blocked connections from another machine.
+### 7. Межсетевой экран хоста
+- Настроить минимально необходимую входящую политику с помощью nftables.
+- Разрешить только те сервисы, которые нужны лаборатории.
+- Проверить разрешённые и заблокированные подключения с другой машины.
 
-### 8. Troubleshooting exercises
-- Diagnose and repair a failed systemd service.
-- Diagnose an SSH connectivity/configuration problem.
-- Diagnose a failed or missing filesystem mount.
-- Investigate a simulated high disk-usage condition.
+### 8. Практика диагностики
+- Найти причину сбоя systemd-службы и устранить её.
+- Диагностировать проблему с подключением или конфигурацией SSH.
+- Разобраться с ошибкой или отсутствующим монтированием файловой системы.
+- Исследовать смоделированную ситуацию с нехваткой свободного места на диске.
 
-## Evidence and deliverables
+## Результаты и материалы
 
-- Reproducible installation and configuration notes.
-- Sanitized command output for inventory and validation.
-- Documented SSH and firewall configuration.
-- Storage layout and mount verification.
-- At least three troubleshooting reports with diagnosis and resolution.
+- Воспроизводимая инструкция по установке и настройке.
+- Обезличенный вывод команд для инвентаризации и проверки.
+- Документированные настройки SSH и firewall.
+- Описание структуры хранилища и проверка монтирования.
+- Не менее трёх отчётов о диагностике неисправностей с описанием решения.
 
-## Acceptance criteria
+## Критерии приёмки
 
-- The VM is reachable over SSH from the workstation using key authentication.
-- Administrative privileges are limited to the intended account.
-- Required services start correctly and survive a reboot.
-- The additional filesystem mounts correctly after reboot.
-- Firewall rules match the documented service requirements.
-- Each troubleshooting exercise includes symptoms, diagnostic commands, root cause, fix, and verification.
+- К виртуальной машине можно подключиться по SSH с рабочей станции с использованием ключа.
+- Административные привилегии есть только у предусмотренной учётной записи.
+- Необходимые службы корректно запускаются и продолжают работать после перезагрузки.
+- Дополнительная файловая система корректно монтируется после перезагрузки.
+- Правила firewall соответствуют документированным требованиям к сервисам.
+- Каждый сценарий диагностики содержит симптомы, команды проверки, установленную причину, исправление и подтверждение результата.
 
-## Validation checklist
+## Контрольный список
 
-- [ ] Record the initial VM baseline.
-- [ ] Configure users, groups, sudo, and permissions.
-- [ ] Configure and validate SSH.
-- [ ] Practise package, process, and systemd management.
-- [ ] Document logs and scheduled tasks.
-- [ ] Add and persist a second filesystem.
-- [ ] Configure and test nftables.
-- [ ] Complete troubleshooting exercises.
-- [ ] Rebuild or reproduce the setup using this documentation.
+- [ ] Зафиксировать исходные характеристики виртуальной машины.
+- [ ] Настроить пользователей, группы, sudo и права доступа.
+- [ ] Настроить и проверить SSH.
+- [ ] Отработать управление пакетами, процессами и systemd.
+- [ ] Задокументировать работу с журналами и планировщиками.
+- [ ] Добавить второй диск и настроить постоянное монтирование.
+- [ ] Настроить и проверить nftables.
+- [ ] Выполнить упражнения по диагностике.
+- [ ] Повторить настройку по документации или воспроизвести её на новой ВМ.
