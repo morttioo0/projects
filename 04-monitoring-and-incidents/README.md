@@ -1,65 +1,65 @@
-# 04 — Monitoring and Incidents
+# 04 — Мониторинг и инциденты
 
-> **Status:** Planned
+> **Статус:** планируется
 
-## Objective
+## Цель
 
-Monitor the lab infrastructure, detect service and resource problems, and practise an operational response: detect, diagnose, restore, verify, and document.
+Настроить мониторинг лабораторной инфраструктуры, научиться обнаруживать проблемы с сервисами и ресурсами и отработать полный цикл реакции на инцидент: обнаружить, диагностировать, восстановить, проверить и задокументировать.
 
-## Planned stack
+## Планируемый стек
 
-- Zabbix Server and Zabbix Agent as the first monitoring implementation.
-- A separate monitoring VM (`mon-01`) when the lab has more than one server.
-- Prometheus and Grafana are optional extensions, not prerequisites.
+- Zabbix Server и Zabbix Agent — первая система мониторинга.
+- Отдельная виртуальная машина для мониторинга (`mon-01`) появится, когда в лаборатории будет больше одного сервера.
+- Prometheus и Grafana могут стать дополнительными инструментами, но не являются обязательным условием первого этапа.
 
-## Scope
+## План работ
 
-### 1. Monitoring deployment
-- Install and configure Zabbix Server.
-- Install agents on monitored Debian hosts.
-- Configure host registration and availability checks.
-- Document ports, credentials handling, and network access.
+### 1. Развёртывание мониторинга
+- Установить и настроить Zabbix Server.
+- Установить агенты на контролируемые Debian-хосты.
+- Настроить регистрацию узлов и проверки доступности.
+- Задокументировать порты, работу с учётными данными и сетевые разрешения.
 
-### 2. Host metrics
-- CPU load and utilization.
-- Memory and swap usage.
-- Filesystem capacity and inode usage.
-- Network interface availability and traffic.
-- Host and agent availability.
+### 2. Метрики хостов
+- Загрузка и использование CPU.
+- Использование памяти и swap.
+- Заполнение файловых систем и использование inode.
+- Доступность сетевых интерфейсов и сетевой трафик.
+- Доступность хоста и агента.
 
-### 3. Service checks and alerts
-- Monitor SSH, Nginx, and PostgreSQL where deployed.
-- Create triggers for service failure and resource thresholds.
-- Configure at least one notification channel suitable for the local lab.
-- Test both alert generation and recovery notifications.
+### 3. Проверки сервисов и оповещения
+- Контролировать SSH, Nginx и PostgreSQL после их развёртывания.
+- Создать триггеры на отказ сервисов и превышение порогов использования ресурсов.
+- Настроить как минимум один подходящий для локальной лаборатории канал уведомлений.
+- Проверить отправку оповещений и уведомлений о восстановлении.
 
-### 4. Incident exercises
-- Stop Nginx and investigate the alert.
-- Simulate high disk usage safely in a disposable test VM.
-- Stop PostgreSQL and diagnose service availability.
-- Investigate a host or agent becoming unreachable.
+### 4. Практика работы с инцидентами
+- Остановить Nginx и исследовать сработавшее оповещение.
+- Безопасно смоделировать заполнение диска на одноразовой тестовой ВМ.
+- Остановить PostgreSQL и диагностировать недоступность сервиса.
+- Исследовать ситуацию, когда хост или агент перестаёт отвечать.
 
-### 5. Incident documentation
-For every incident, record:
-- Impact and symptoms.
-- Detection source and timeline.
-- Diagnostic commands and findings.
-- Root cause.
-- Recovery steps and verification.
-- Preventive follow-up work.
+### 5. Документирование инцидентов
+Для каждого инцидента зафиксировать:
+- Влияние на систему и наблюдаемые симптомы.
+- Источник обнаружения и временную последовательность событий.
+- Команды диагностики и полученные результаты.
+- Первопричину.
+- Действия по восстановлению и их проверку.
+- Профилактические меры.
 
-## Evidence and deliverables
+## Результаты и материалы
 
-- Monitoring topology and deployment notes.
-- Sanitized screenshots or exported dashboard definitions.
-- Host and service checks.
-- Alert and recovery evidence.
-- At least three incident reports.
+- Схема мониторинга и инструкция по развёртыванию.
+- Обезличенные скриншоты или экспортированные определения панелей мониторинга.
+- Проверки состояния хостов и сервисов.
+- Подтверждения срабатывания оповещений и их сброса.
+- Не менее трёх отчётов об инцидентах.
 
-## Acceptance criteria
+## Критерии приёмки
 
-- All intended lab hosts report to Zabbix.
-- Host resource and service health are visible.
-- Test failures generate the expected alerts.
-- Recovery clears the alert.
-- Incident reports contain enough detail for another person to reproduce the diagnosis.
+- Все предусмотренные лабораторные хосты отправляют данные в Zabbix.
+- Состояние ресурсов и сервисов хостов доступно для просмотра.
+- Тестовые неисправности вызывают ожидаемые оповещения.
+- После восстановления оповещения переходят в нормальное состояние.
+- Отчёты об инцидентах содержат достаточно информации, чтобы другой человек мог повторить диагностику.
