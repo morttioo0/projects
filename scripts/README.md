@@ -1,16 +1,16 @@
-# Utility scripts
+# Вспомогательные скрипты
 
-Reusable Bash and Python tools belong here when they support more than one project. Project-specific scripts should remain in their corresponding project directory.
+Здесь будут размещаться повторно используемые инструменты на Bash и Python, которые нужны более чем одному проекту. Скрипты, относящиеся только к конкретному проекту, следует хранить в каталоге этого проекта.
 
-## Script quality checklist
+## Контрольный список качества скрипта
 
-- [ ] Clear purpose and usage examples.
-- [ ] Input validation and helpful error messages.
-- [ ] Predictable exit codes.
-- [ ] Safe handling of paths and temporary files.
-- [ ] No embedded credentials or private data.
-- [ ] Logging for actions that change system state.
-- [ ] A dry-run mode for potentially destructive operations where practical.
-- [ ] Tests or a documented manual validation procedure.
+- [ ] Понятное назначение и примеры использования.
+- [ ] Проверка входных данных и информативные сообщения об ошибках.
+- [ ] Предсказуемые коды завершения.
+- [ ] Безопасная работа с путями и временными файлами.
+- [ ] Отсутствие встроенных учётных данных и конфиденциальной информации.
+- [ ] Журналирование действий, изменяющих состояние системы.
+- [ ] Режим предварительного просмотра для потенциально разрушительных операций, если это практически возможно.
+- [ ] Тесты или документированная процедура ручной проверки.
 
-No utility scripts have been added yet.
+Пока вспомогательные скрипты в этот каталог не добавлены.
