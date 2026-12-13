@@ -1,71 +1,71 @@
-# 02 — Networking and Services
+# 02 — Сети и сервисы
 
-> **Status:** Planned
+> **Статус:** планируется
 
-## Objective
+## Цель
 
-Build a small virtual network and administer the core services commonly found in Linux environments. The work should demonstrate practical understanding of addressing, name resolution, routing, firewall rules, web serving, and encrypted connections.
+Построить небольшую виртуальную сеть и научиться администрировать основные сервисы, которые встречаются в Linux-инфраструктуре. Практика должна продемонстрировать понимание адресации, разрешения имён, маршрутизации, правил firewall, веб-сервисов и защищённых соединений.
 
-## Planned environment
+## Планируемое окружение
 
-- `srv-01` — primary Debian server.
-- A second Debian VM for network/service testing.
-- libvirt NAT for controlled outbound access and a separate lab network for VM-to-VM exercises.
+- `srv-01` — основной сервер Debian.
+- Вторая виртуальная машина Debian для сетевых и сервисных проверок.
+- NAT от libvirt для контролируемого доступа наружу и отдельная лабораторная сеть для упражнений между виртуальными машинами.
 
-The network diagram, subnet, addresses, DNS zone, and routing policy will be documented before implementation.
+До реализации будут задокументированы схема сети, подсеть, адреса, DNS-зона и правила маршрутизации.
 
-## Scope
+## План работ
 
-### 1. Network fundamentals
-- Inspect interfaces and addresses with `ip`.
-- Configure static addressing where appropriate.
-- Inspect routes and the routing table.
-- Diagnose connectivity with `ping`, `tracepath`, `ss`, and `tcpdump`.
-- Explain the difference between DNS resolution, routing, and transport connectivity.
+### 1. Основы сетевого администрирования
+- Просматривать интерфейсы и адреса с помощью `ip`.
+- Настраивать статическую адресацию там, где это необходимо.
+- Изучать маршруты и таблицу маршрутизации.
+- Диагностировать соединения с помощью `ping`, `tracepath`, `ss` и `tcpdump`.
+- На практике различать разрешение DNS-имени, маршрутизацию и транспортное соединение.
 
-### 2. DNS and DHCP
-- Deploy an internal DNS service.
-- Create forward and reverse records for lab hosts.
-- Test records using `dig` and `host`.
-- Configure or inspect DHCP within the lab network.
-- Troubleshoot incorrect records, lease problems, and resolver configuration.
+### 2. DNS и DHCP
+- Развернуть внутреннюю DNS-службу.
+- Создать прямые и обратные записи для лабораторных хостов.
+- Проверять записи с помощью `dig` и `host`.
+- Настроить или исследовать DHCP в лабораторной сети.
+- Разбирать проблемы с записями, арендой адресов и настройками resolver.
 
-### 3. Firewall and service exposure
-- Apply least-privilege network access rules.
-- Verify listening sockets with `ss -lntup`.
-- Test connectivity from both permitted and denied clients.
-- Document which interfaces and addresses expose each service.
+### 3. Firewall и доступность сервисов
+- Применить сетевые правила по принципу минимально необходимых разрешений.
+- Проверять прослушиваемые сокеты через `ss -lntup`.
+- Тестировать соединения с разрешённых и запрещённых клиентских машин.
+- Документировать интерфейсы и адреса, на которых доступны сервисы.
 
-### 4. Nginx and web services
-- Install and configure Nginx.
-- Serve a static test page.
-- Configure a reverse proxy to a backend service.
-- Inspect access and error logs.
-- Test configuration syntax before applying changes.
+### 4. Nginx и веб-сервисы
+- Установить и настроить Nginx.
+- Разместить статическую тестовую страницу.
+- Настроить reverse proxy до backend-сервиса.
+- Изучить access- и error-журналы.
+- Проверять синтаксис конфигурации до применения изменений.
 
 ### 5. TLS
-- Explain certificates, private keys, trust chains, and expiration.
-- Configure HTTPS for an internal lab service using an appropriate lab certificate.
-- Validate the handshake and certificate details.
-- Keep private keys out of Git.
+- Разобраться в сертификатах, закрытых ключах, цепочках доверия и сроках действия.
+- Настроить HTTPS для внутреннего лабораторного сервиса с подходящим тестовым сертификатом.
+- Проверить TLS handshake и параметры сертификата.
+- Не хранить закрытые ключи в Git.
 
-### 6. VPN (extension)
-- Deploy a VPN in the isolated lab only after core networking is stable.
-- Document peer configuration, routes, firewall rules, and connectivity tests.
+### 6. VPN (дополнительное упражнение)
+- Развернуть VPN только в изолированной лабораторной сети и после того, как базовая сеть будет стабильно работать.
+- Задокументировать конфигурацию узлов, маршруты, правила firewall и проверки соединения.
 
-## Evidence and deliverables
+## Результаты и материалы
 
-- Network topology diagram and address plan.
-- DNS zone/configuration and query results.
-- Firewall policy and connection tests.
-- Nginx configuration with successful syntax and HTTP tests.
-- TLS validation output.
-- At least two documented network troubleshooting cases.
+- Схема сети и план адресации.
+- Конфигурация DNS и результаты запросов.
+- Политика firewall и результаты сетевых проверок.
+- Конфигурация Nginx с успешными проверками синтаксиса и HTTP.
+- Результаты проверки TLS.
+- Не менее двух документированных случаев диагностики сетевых проблем.
 
-## Acceptance criteria
+## Критерии приёмки
 
-- Lab hosts can reach only the services intended by the network policy.
-- Internal name resolution works consistently.
-- Nginx serves the test site and reverse-proxies the backend.
-- HTTPS works for the documented lab endpoint.
-- Troubleshooting notes distinguish name-resolution, routing, firewall, and application-layer failures.
+- Лабораторные узлы имеют доступ только к тем сервисам, которые предусмотрены сетевой политикой.
+- Внутреннее разрешение имён работает стабильно.
+- Nginx отдаёт тестовую страницу и проксирует запросы к backend-сервису.
+- HTTPS работает для задокументированного лабораторного endpoint.
+- В отчётах по диагностике различаются проблемы DNS, маршрутизации, firewall и уровня приложения.
