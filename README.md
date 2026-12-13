@@ -1,67 +1,67 @@
 # Linux Infrastructure Lab
 
-A hands-on lab for learning **Linux system administration and infrastructure operations**, with a practical path toward DevOps.
+Практическая лаборатория для изучения **системного администрирования Linux и эксплуатации инфраструктуры** с дальнейшим переходом к DevOps.
 
-The goal is to build, operate, secure, monitor, back up, troubleshoot, and automate a small Linux infrastructure — then document every task so another person can reproduce it.
+Цель проекта — построить, обслуживать, защищать, контролировать, резервировать и автоматизировать небольшую Linux-инфраструктуру. Каждый этап будет задокументирован так, чтобы другой человек мог воспроизвести его самостоятельно.
 
-> **Project status:** Work in progress. Sections marked *Planned* are not implemented yet. A task is marked complete only after it has been tested and its evidence has been committed.
+> **Статус проекта:** в разработке. Разделы со статусом *Планируется* ещё не реализованы. Задача считается выполненной только после проверки результата и публикации подтверждающих материалов в репозитории.
 
-## Lab goals
+## Цели лаборатории
 
-- Administer Linux servers from installation through routine maintenance.
-- Understand users, permissions, processes, systemd, logs, storage, and networking.
-- Deploy and maintain common infrastructure services.
-- Apply basic server hardening and least-privilege access.
-- Design backups and prove that data can be restored.
-- Monitor infrastructure and investigate incidents.
-- Automate repeatable administration with Bash, Python, and Ansible.
-- Maintain clear operational documentation and reproducible configuration.
+- Администрировать Linux-серверы: от установки до повседневного обслуживания.
+- Разобраться в пользователях, правах доступа, процессах, systemd, журналах, хранилищах и сетях.
+- Разворачивать и обслуживать типовые инфраструктурные сервисы.
+- Применять базовые меры защиты серверов и принцип минимально необходимых привилегий.
+- Проектировать резервное копирование и подтверждать возможность восстановления данных.
+- Мониторить инфраструктуру и разбирать инциденты.
+- Автоматизировать повторяющиеся административные задачи с помощью Bash, Python и Ansible.
+- Поддерживать понятную эксплуатационную документацию и воспроизводимые конфигурации.
 
-## Lab environment
+## Среда лаборатории
 
-| Component | Planned setup |
+| Компонент | Планируемая конфигурация |
 |---|---|
-| Administration workstation | Arch Linux laptop |
-| Virtualization | KVM / libvirt |
-| Server operating system | Debian Stable |
-| Initial network | libvirt NAT; isolated lab network where needed |
-| Configuration management | Ansible |
-| Version control | Git and GitHub |
+| Рабочая станция администратора | Ноутбук с Arch Linux |
+| Виртуализация | KVM / libvirt |
+| Серверная ОС | Debian Stable |
+| Начальная сеть | NAT от libvirt; при необходимости — изолированная лабораторная сеть |
+| Управление конфигурацией | Ansible |
+| Контроль версий | Git и GitHub |
 
-The workstation is the administration/control node. Server workloads run in virtual machines. The lab is intended to remain local and should not expose test services directly to the public Internet.
+Рабочая станция будет использоваться как узел администрирования и управления. Серверные нагрузки будут запускаться в виртуальных машинах. Лаборатория рассчитана на локальную работу: тестовые сервисы не должны напрямую публиковаться в общедоступный Интернет.
 
-Exact VM resources, OS release, package versions, addresses, and network details will be recorded in the relevant project documentation after implementation.
+Точные ресурсы виртуальных машин, версии ОС и пакетов, адреса и сетевые параметры будут зафиксированы в документации соответствующего проекта после реализации.
 
-## Target architecture
+## Целевая архитектура
 
-The infrastructure will grow incrementally. The diagram describes the **target state**, not an already deployed environment.
+Инфраструктура будет развиваться постепенно. Схема ниже описывает **планируемое состояние**, а не уже развёрнутую систему.
 
 ```mermaid
 flowchart TB
-    W["Arch Linux workstation\nGit · SSH · Ansible"]
-    N["Lab network"]
-    S["srv-01 · Debian Stable\nLinux administration\nNginx · DNS · PostgreSQL"]
-    M["mon-01 · Debian Stable\nZabbix server and agent"]
-    B["backup target\nSeparate VM or virtual disk"]
+    W["Рабочая станция Arch Linux\nGit · SSH · Ansible"]
+    N["Лабораторная сеть"]
+    S["srv-01 · Debian Stable\nАдминистрирование Linux\nNginx · DNS · PostgreSQL"]
+    M["mon-01 · Debian Stable\nZabbix Server и Agent"]
+    B["Хранилище резервных копий\nОтдельная ВМ или виртуальный диск"]
 
     W -->|"SSH / Ansible"| N
     N --> S
     N --> M
-    S -->|"metrics / availability"| M
-    S -->|"scheduled backups"| B
+    S -->|"Метрики и проверки доступности"| M
+    S -->|"Плановое резервное копирование"| B
 ```
 
-## Projects
+## Проекты
 
-| # | Project | Main topics | Status |
+| № | Проект | Основные темы | Статус |
 |---:|---|---|---|
-| 01 | [Linux Server Administration](01-linux-server-administration/README.md) | Installation, users, SSH, systemd, logs, storage, firewall, troubleshooting | Planned |
-| 02 | [Networking and Services](02-networking-and-services/README.md) | TCP/IP, routing, DNS, DHCP, Nginx, TLS, VPN | Planned |
-| 03 | [Backup and Recovery](03-backup-and-recovery/README.md) | Storage, backup automation, PostgreSQL backup, restore drills | Planned |
-| 04 | [Monitoring and Incidents](04-monitoring-and-incidents/README.md) | Zabbix, metrics, alerts, incident response, postmortems | Planned |
-| 05 | [Infrastructure Automation](05-infrastructure-automation/README.md) | Bash, Python, Ansible, idempotent configuration | Planned |
+| 01 | [Администрирование Linux-сервера](01-linux-server-administration/README.md) | Установка, пользователи, SSH, systemd, журналы, хранилища, firewall, диагностика | Планируется |
+| 02 | [Сети и сервисы](02-networking-and-services/README.md) | TCP/IP, маршрутизация, DNS, DHCP, Nginx, TLS, VPN | Планируется |
+| 03 | [Резервное копирование и восстановление](03-backup-and-recovery/README.md) | Хранилища, автоматизация бэкапов, резервирование PostgreSQL, тесты восстановления | Планируется |
+| 04 | [Мониторинг и инциденты](04-monitoring-and-incidents/README.md) | Zabbix, метрики, оповещения, реагирование на инциденты, postmortem | Планируется |
+| 05 | [Автоматизация инфраструктуры](05-infrastructure-automation/README.md) | Bash, Python, Ansible, идемпотентная настройка | Планируется |
 
-## Repository layout
+## Структура репозитория
 
 ```text
 linux-infrastructure-lab/
@@ -79,34 +79,34 @@ linux-infrastructure-lab/
 └── README.md
 ```
 
-## Documentation standard
+## Стандарт документации
 
-Every substantial task should include:
+Каждая содержательная задача должна включать:
 
-1. **Purpose** — what is being configured and why.
-2. **Environment** — OS release, packages, VM/network context, and assumptions.
-3. **Implementation** — commands, configuration files, and explanations.
-4. **Validation** — exact commands and expected results.
-5. **Troubleshooting** — symptoms, diagnostic steps, and the root cause where applicable.
-6. **Recovery / rollback** — how to safely undo or recover the change.
-7. **Evidence** — sanitized command output, diagrams, or screenshots where useful.
+1. **Назначение** — что настраивается и зачем.
+2. **Окружение** — версия ОС, пакеты, параметры виртуальной машины и сети, исходные условия.
+3. **Реализация** — команды, конфигурационные файлы и пояснения.
+4. **Проверка** — точные команды и ожидаемые результаты.
+5. **Диагностика** — симптомы, способы поиска проблемы и установленная причина, если она найдена.
+6. **Восстановление или откат** — как безопасно отменить изменение или восстановить работоспособность.
+7. **Подтверждения** — очищенный от чувствительных данных вывод команд, схемы или скриншоты, если они полезны.
 
-Sensitive information must never be committed. Do not store passwords, private SSH keys, API tokens, real credentials, or personal network details in this repository. Use placeholders and sanitized examples.
+В репозиторий нельзя добавлять конфиденциальную информацию. Не сохраняй здесь пароли, закрытые SSH-ключи, API-токены, реальные учётные данные или личные сетевые сведения. Для примеров используй заменители и обезличенные данные.
 
-## Completion criteria
+## Критерии завершения
 
-A project is not considered complete just because its configuration files exist. It must be reproducible from its documentation, validated on the lab environment, and include evidence of the expected behavior. Recovery-related tasks must include a successful restore test.
+Проект нельзя считать завершённым только потому, что конфигурационные файлы существуют. Его нужно воспроизвести по документации, проверить в лабораторной среде и приложить подтверждения ожидаемого поведения. Для задач по резервированию обязательно нужен успешный тест восстановления.
 
-## Learning sequence
+## Последовательность изучения
 
-1. Build and document the first Debian server.
-2. Configure access, system services, storage, and host firewall.
-3. Add a second VM and build the lab network and services.
-4. Implement backups and test recovery.
-5. Deploy monitoring and practise incident response.
-6. Automate repeatable configuration with Ansible.
-7. Extend the lab with Docker, Compose, and CI/CD as a bridge to DevOps.
+1. Создать и задокументировать первый Debian-сервер.
+2. Настроить доступ, системные службы, хранилища и межсетевой экран.
+3. Добавить вторую виртуальную машину, настроить лабораторную сеть и сервисы.
+4. Реализовать резервное копирование и проверить восстановление.
+5. Развернуть мониторинг и отработать сценарии инцидентов.
+6. Автоматизировать повторяемую настройку с помощью Ansible.
+7. Расширить лабораторию с помощью Docker, Compose и CI/CD как перехода к DevOps.
 
-## Scope and safety
+## Область применения и безопасность
 
-This is an educational homelab, not a production reference architecture. Configurations will be tested in isolated virtual machines before being documented. Security controls and operational decisions will be explained rather than copied blindly.
+Это учебная домашняя лаборатория, а не готовая эталонная архитектура для промышленной эксплуатации. Конфигурации будут сначала проверяться на изолированных виртуальных машинах. Решения по безопасности и эксплуатации будут сопровождаться объяснениями, а не просто копироваться без понимания.
