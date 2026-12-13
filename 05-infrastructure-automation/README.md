@@ -1,58 +1,58 @@
-# 05 — Infrastructure Automation
+# 05 — Автоматизация инфраструктуры
 
-> **Status:** Planned
+> **Статус:** планируется
 
-## Objective
+## Цель
 
-Reduce repetitive manual administration by writing safe scripts and using Ansible to configure hosts consistently. Automation must be understandable, repeatable, and tested.
+Сократить количество повторяющихся ручных операций с помощью безопасных скриптов и Ansible. Автоматизация должна быть понятной, воспроизводимой и проверяемой.
 
-## Planned environment
+## Планируемое окружение
 
-- Arch Linux workstation as the initial Ansible control node.
-- Debian server VMs as managed nodes.
-- SSH key access established in Project 01.
-- Git as the source of truth for reviewed configuration.
+- Рабочая станция с Arch Linux — начальный узел управления Ansible.
+- Виртуальные машины Debian — управляемые узлы.
+- SSH-доступ по ключам настраивается в проекте 01.
+- Git используется как источник версионируемых и проверяемых конфигураций.
 
-## Scope
+## План работ
 
 ### 1. Bash
-- Write scripts with clear arguments and exit codes.
-- Check prerequisites and handle errors.
-- Avoid unsafe assumptions about paths and input.
-- Add logging and dry-run behavior where appropriate.
-- Build small utilities for system inventory and routine checks.
+- Писать скрипты с понятными аргументами и кодами завершения.
+- Проверять предварительные условия и корректно обрабатывать ошибки.
+- Не полагаться на небезопасные предположения о путях и входных данных.
+- Добавлять журналирование и режим предварительного просмотра там, где это уместно.
+- Создать небольшие утилиты для инвентаризации системы и регулярных проверок.
 
 ### 2. Python
-- Parse command output and structured data.
-- Validate configuration inputs.
-- Query network services where useful.
-- Add tests for reusable functions.
-- Handle subprocess failures and timeouts explicitly.
+- Обрабатывать вывод команд и структурированные данные.
+- Проверять входные параметры конфигураций.
+- При необходимости обращаться к сетевым сервисам.
+- Покрывать повторно используемые функции тестами.
+- Явно обрабатывать ошибки запуска внешних процессов и тайм-ауты.
 
-### 3. Ansible fundamentals
-- Configure inventory and connection variables.
-- Write playbooks for package installation, users, SSH, and baseline configuration.
-- Use handlers and templates.
-- Split reusable logic into roles.
-- Store secrets with Ansible Vault; never commit vault passwords.
+### 3. Основы Ansible
+- Настроить inventory и параметры подключения.
+- Написать playbooks для установки пакетов, создания пользователей, настройки SSH и базовой конфигурации.
+- Использовать handlers и templates.
+- Разделить повторно используемую логику на roles.
+- Хранить секреты с помощью Ansible Vault; пароли от хранилища Vault никогда не добавлять в Git.
 
-### 4. Idempotency and validation
-- Run playbooks more than once and verify that the second run makes no unnecessary changes.
-- Use check mode where supported.
-- Validate syntax and use linting.
-- Test against disposable VMs before changing the main lab server.
+### 4. Идемпотентность и проверка
+- Запускать playbooks несколько раз и проверять, что повторный запуск не вносит ненужных изменений.
+- Использовать check mode там, где он поддерживается.
+- Проверять синтаксис и применять линтеры.
+- Перед изменением основной лабораторной машины тестировать автоматизацию на одноразовых виртуальных машинах.
 
-## Evidence and deliverables
+## Результаты и материалы
 
-- Tested Bash utilities with usage examples.
-- Python scripts with tests.
-- Ansible inventory, playbooks, roles, and templates.
-- Execution output from initial and repeated runs.
-- A short explanation of idempotency and any tasks that are not fully idempotent.
+- Проверенные Bash-утилиты с примерами использования.
+- Python-скрипты с тестами.
+- Ansible inventory, playbooks, roles и templates.
+- Результаты первого и повторного запусков.
+- Краткое объяснение идемпотентности и описание задач, которые не являются полностью идемпотентными.
 
-## Acceptance criteria
+## Критерии приёмки
 
-- A new managed VM can receive the documented baseline configuration through Ansible.
-- Re-running the playbook does not introduce unintended changes.
-- Scripts handle invalid input and failures predictably.
-- Secrets are excluded from Git and handled using an appropriate secret-management mechanism.
+- Новая управляемая виртуальная машина получает описанную базовую конфигурацию с помощью Ansible.
+- Повторный запуск playbook не приводит к нежелательным изменениям.
+- Скрипты предсказуемо обрабатывают некорректный ввод и ошибки.
+- Секреты исключены из Git и хранятся с помощью подходящего механизма управления секретами.
