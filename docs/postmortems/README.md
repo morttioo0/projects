@@ -1,43 +1,43 @@
-# Postmortems
+# Разборы инцидентов (Postmortems)
 
-This directory contains factual reports from controlled lab incidents. Do not invent incidents or present a planned exercise as a completed outage.
+В этом каталоге будут храниться фактические отчёты о контролируемых инцидентах в лаборатории. Не выдумывай происшествия и не описывай запланированное упражнение как уже произошедший сбой.
 
-## Postmortem template
+## Шаблон postmortem
 
-# Incident: <short title>
+# Инцидент: <краткое название>
 
-- **Date:** YYYY-MM-DD
-- **Environment:** host / VM / service
-- **Severity:** lab exercise
-- **Status:** planned / investigated / resolved
+- **Дата:** ГГГГ-ММ-ДД
+- **Окружение:** хост / ВМ / сервис
+- **Критичность:** учебный сценарий
+- **Статус:** запланирован / исследован / устранён
 
-## Summary
-What failed and what was the observable impact?
+## Краткое описание
+Что перестало работать и как это повлияло на систему?
 
-## Detection
-How was the issue discovered? Include alert, user-visible symptom, or command output.
+## Обнаружение
+Как была выявлена проблема? Укажи оповещение, наблюдаемый симптом или вывод команды.
 
-## Timeline
-A concise sequence of observed events with timestamps where available.
+## Хронология
+Краткая последовательность замеченных событий. При наличии укажи время.
 
-## Diagnosis
-Commands, logs, configuration checks, and evidence used to isolate the cause.
+## Диагностика
+Команды, журналы, проверки конфигурации и факты, которые помогли установить причину.
 
-## Root cause
-The verified technical cause. Distinguish facts from assumptions.
+## Первопричина
+Подтверждённая техническая причина. Отделяй установленные факты от предположений.
 
-## Resolution
-Exact corrective action and verification.
+## Устранение
+Точные действия по исправлению и проверка результата.
 
-## Prevention
-What monitoring, automation, documentation, or configuration change can reduce recurrence?
+## Предотвращение повторения
+Какие изменения в мониторинге, автоматизации, документации или конфигурации снизят вероятность повторного сбоя?
 
-## Lessons learned
-What was unclear or difficult, and what should change in the runbook?
+## Извлечённые уроки
+Что было непонятно или сложно и что следует изменить в эксплуатационной инструкции?
 
-## Planned exercises
+## Запланированные упражнения
 
-- [ ] Nginx service failure.
-- [ ] Disk usage threshold exceeded in a disposable VM.
-- [ ] PostgreSQL service unavailable.
-- [ ] Monitoring agent disconnected.
+- [ ] Отказ службы Nginx.
+- [ ] Превышение порога заполнения диска на одноразовой ВМ.
+- [ ] Недоступность службы PostgreSQL.
+- [ ] Отключение агента мониторинга.
