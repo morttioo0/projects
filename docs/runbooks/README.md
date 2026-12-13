@@ -1,37 +1,37 @@
-# Runbooks
+# Эксплуатационные инструкции (Runbooks)
 
-Operational procedures belong here. A runbook should be concise enough to use during an incident and complete enough to avoid guesswork.
+Здесь будут храниться процедуры повседневного обслуживания и действий при сбоях. Инструкция должна быть достаточно краткой для использования во время инцидента и достаточно полной, чтобы не приходилось ничего угадывать.
 
-## Runbook template
+## Шаблон инструкции
 
-### Purpose
-What system or service does this procedure cover?
+### Назначение
+Для какой системы или службы предназначена процедура?
 
-### Preconditions
-Required access, tools, permissions, and a safe maintenance window.
+### Предварительные условия
+Какие доступы, инструменты, права и безопасное окно обслуживания необходимы?
 
-### Impact
-What may become unavailable or change while the procedure runs?
+### Возможное влияние
+Какие компоненты могут стать недоступны или измениться во время выполнения процедуры?
 
-### Procedure
-Numbered steps with commands and expected results. Include a validation step before making disruptive changes.
+### Порядок действий
+Пронумерованные шаги с командами и ожидаемыми результатами. Перед потенциально опасными изменениями добавь проверку конфигурации.
 
-### Verification
-How to confirm the service or system is healthy again.
+### Проверка результата
+Как убедиться, что после выполнения процедуры система или служба работает корректно?
 
-### Rollback / recovery
-How to undo the change or recover if a step fails.
+### Откат и восстановление
+Как отменить изменение или восстановить работоспособность, если один из шагов завершился ошибкой?
 
-### References
-Links to the relevant project, configuration, upstream documentation, and incident reports.
+### Ссылки
+Ссылки на соответствующий проект, конфигурацию, официальную документацию и отчёты об инцидентах.
 
-## Planned runbooks
+## Запланированные инструкции
 
-- [ ] Create and verify an administrative user.
-- [ ] Rotate an SSH host key or user key safely.
-- [ ] Restart and diagnose a failed systemd service.
-- [ ] Inspect and repair a failed filesystem mount.
-- [ ] Validate and reload Nginx configuration.
-- [ ] Restore a file from backup.
-- [ ] Restore a PostgreSQL database.
-- [ ] Investigate a host becoming unavailable in Zabbix.
+- [ ] Создание и проверка административной учётной записи.
+- [ ] Безопасная ротация SSH host key или пользовательского ключа.
+- [ ] Перезапуск и диагностика отказавшей systemd-службы.
+- [ ] Проверка и восстановление некорректного монтирования файловой системы.
+- [ ] Проверка конфигурации Nginx и её безопасная перезагрузка.
+- [ ] Восстановление файла из резервной копии.
+- [ ] Восстановление базы данных PostgreSQL.
+- [ ] Диагностика недоступности хоста в Zabbix.
